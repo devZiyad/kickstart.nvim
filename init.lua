@@ -651,7 +651,6 @@ do
     gopls = {},
     pyright = {},
     rust_analyzer = {},
-    jdtls = {},
     prettier = {},
     xmlformatter = {},
 
