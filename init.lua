@@ -163,7 +163,7 @@ do
   vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when yanking (copying) text',
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
   })
 end
 
@@ -731,6 +731,9 @@ do
 
   -- Not in the Mason registry; built manually from genericptr/pascal-language-server
   -- and symlinked to ~/.local/bin/pasls
+  vim.lsp.config('pasls', {
+    cmd_env = { FPCDIR = '/usr/lib/fpc/src', LAZARUSDIR = '/usr/lib/lazarus', PP = '/usr/bin/fpc' },
+  })
   vim.lsp.enable 'pasls'
 end
 
@@ -893,7 +896,8 @@ do
     local has_indent_query = vim.treesitter.query.get(language, 'indents') ~= nil
 
     -- Enable treesitter based indentation
-    if has_indent_query then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
+    -- Pascal's treesitter indent query doesn't work, so keep the built-in indent/pascal.vim
+    if has_indent_query and language ~= 'pascal' then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
   end
 
   local available_parsers = require('nvim-treesitter').get_available()
