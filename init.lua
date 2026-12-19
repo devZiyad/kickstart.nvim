@@ -651,8 +651,6 @@ do
     gopls = {},
     pyright = {},
     rust_analyzer = {},
-    prettier = {},
-    xmlformatter = {},
 
     -- Some languages (like typescript) have entire language plugins that can be useful:
     --    https://github.com/pmizio/typescript-tools.nvim
@@ -720,6 +718,8 @@ do
   local ensure_installed = vim.tbl_keys(servers or {})
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'prettier', -- formatters (not LSP servers, so not in `servers`)
+    'xmlformatter',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -763,7 +763,12 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
-      -- rust = { 'rustfmt' },
+      javascript = { 'prettier' },
+      typescript = { 'prettier' },
+      json = { 'prettier' },
+      html = { 'prettier' },
+      css = { 'prettier' },
+      xml = { 'xmlformat' },
       -- Conform can also run multiple formatters sequentially
       -- python = { "isort", "black" },
       --
